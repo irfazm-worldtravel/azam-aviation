@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://irfazm-worldtravel.github.io/azam-aviation/</loc>
-  </url>
-  <url>
-    <loc>https://irfazm-worldtravel.github.io/azam-aviation/airline-tickets.html</loc>
-  </url>
-  <url>
-    <loc>https://irfazm-worldtravel.github.io/azam-aviation/umrah-hajj.html</loc>
-  </url>
-  <url>
-    <loc>https://irfazm-worldtravel.github.io/azam-aviation/visas.html</loc>
-  </url>
-  <url>
-    <loc>https://irfazm-worldtravel.github.io/azam-aviation/airline-profiles.html</loc>
-  </url>
+  <url><loc>https://irfazm-worldtravel.github.io/azam-aviation/</loc></url>
+  <url><loc>https://irfazm-worldtravel.github.io/azam-aviation/airline-tickets.html</loc></url>
+  <url><loc>https://irfazm-worldtravel.github.io/azam-aviation/umrah-hajj.html</loc></url>
+  <url><loc>https://irfazm-worldtravel.github.io/azam-aviation/visas.html</loc></url>
+  <url><loc>https://irfazm-worldtravel.github.io/azam-aviation/travel-insurance.html</loc></url>
+  <url><loc>https://irfazm-worldtravel.github.io/azam-aviation/hotel-booking.html</loc></url>
+  <url><loc>https://irfazm-worldtravel.github.io/azam-aviation/airline-profiles.html</loc></url>
 </urlset>
