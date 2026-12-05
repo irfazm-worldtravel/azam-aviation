@@ -130,7 +130,7 @@ const visaRequirements={
   validity:"6 months", stay:"30 days"
 },
 "Singapore": {
-  category:"Tourist / social visit entry visa (eVisa issued if approved)",
+  category:"Tourist / social visit entry visa — eVisa issued to Pakistani nationals when approved",
   documents:[
     "Official baseline: completed Form 14A, signed by the applicant when required",
     "Official baseline: recent passport-size colour photograph",
@@ -141,7 +141,7 @@ const visaRequirements={
     "Actual passenger phone number and email address",
     "A local contact in Singapore or submission through the relevant Singapore Overseas Mission / its authorised visa agent, as applicable"
   ],
-  handling:"Pakistani passport holders require an entry visa. Applications are submitted through an eligible local contact in Singapore or the relevant Singapore Overseas Mission / its authorised visa agent. If approved, an eVisa can be retrieved online. The official processing fee is non-refundable. <a href='https://www.ica.gov.sg/' target='_blank' rel='noopener'>Singapore Immigration &amp; Checkpoints Authority</a>.",
+  handling:"Pakistani passport holders require an entry visa. Singapore issues an electronic visa (eVisa) to Pakistani nationals when the application is approved. Applications must be submitted through an eligible local contact in Singapore or the relevant Singapore Overseas Mission / its authorised visa agent. Check the issued eVisa details before travel. <a href='https://www.ica.gov.sg/' target='_blank' rel='noopener'>Singapore Immigration &amp; Checkpoints Authority</a>.",
   validity:"As stated on the issued visa; check the eVisa before travel",
   stay:"The period of stay is determined by Singapore Immigration at entry and shown on the visit pass"
 },
@@ -153,7 +153,7 @@ const visaRequirements={
     "Valid return or onward ticket",
     "Evidence of sufficient funds for the stay may be requested"
   ],
-  handling:"An ETA must be obtained before arrival. Under the scheme effective 25 May 2026, Pakistani ordinary passport holders are eligible for a free tourist ETA. Keep the ETA approval available for airline check-in and arrival. <a href='https://www.eta.gov.lk/' target='_blank' rel='noopener'>Official Sri Lanka ETA portal</a>.",
+  handling:"Pakistani ordinary passport holders are eligible for a free 30-day tourist ETA under the scheme effective 25 May 2026. The Sri Lankan government ETA fee is free for this eligible visit; Azam Aviation charges only PKR 2,000 as its application service charge. Obtain ETA approval before arrival and keep it available for airline check-in and arrival. <a href='https://www.eta.gov.lk/' target='_blank' rel='noopener'>Official Sri Lanka ETA portal</a>.",
   validity:"30 days from the date of first arrival; double entry under the free-ETA scheme",
   stay:"Up to 30 days; an extension requires an application and applicable fee"
 },
@@ -211,17 +211,22 @@ const visaRequirements={
   stay:"Up to 30 days free on the first visit in a visa year; other stays and repeat visits are subject to the current Nepal immigration tariff and rules"
 },
 "Tajikistan": {
-  category:"Tourist Visa — eVisa / consular route to be confirmed",
+  category:"Tourist Visa (30 days / one month) and Business Visa (single or multiple entry)",
   documents:[
-    "Passport with at least 6 months' validity from entry and at least two blank pages (confirm current portal instructions)",
-    "Passport-size photograph and clear passport biodata scan",
-    "Confirmed return or onward ticket and accommodation evidence may be requested",
-    "Sufficient funds for the intended stay",
-    "Azam Aviation intake checklist: CNIC and travel date; additional documents may be requested"
+    "Fresh-passport tourist visa checklist supplied to Azam Aviation: original passport",
+    "Fresh-passport tourist visa checklist supplied to Azam Aviation: copy of national ID card (CNIC)",
+    "Fresh-passport tourist visa checklist supplied to Azam Aviation: two recent photographs with a white background",
+    "Fresh-passport tourist visa checklist supplied to Azam Aviation: flight itinerary/ticket and hotel booking",
+    "Fresh-passport tourist visa checklist supplied to Azam Aviation: Police Character Certificate / Family Registration Certificate (FRC)",
+    "Fresh-passport tourist visa checklist supplied to Azam Aviation: NADRA Bio-Matric",
+    "Business visa checklist supplied to Azam Aviation: original passport, CNIC copy and two white-background photographs",
+    "Business visa checklist supplied to Azam Aviation: company letterhead and NTN",
+    "Business visa checklist supplied to Azam Aviation: flight itinerary/ticket and hotel booking",
+    "Applicants may be required to visit the Azam Aviation office for biometric verification; the Embassy may also contact applicants directly"
   ],
-  handling:"Tajikistan's Ministry of Foreign Affairs provides an official eVisa application portal. The applicant should check the current eligibility and application route for a Pakistani passport before selecting eVisa or a consular sticker visa. <a href='https://www.evisa.tj/' target='_blank' rel='noopener'>Official Tajikistan eVisa portal</a> · <a href='https://consular.tj/en/' target='_blank' rel='noopener'>Tajikistan MFA Consular Department</a>.",
-  validity:"Confirm the validity dates on the visa issued by the authorities",
-  stay:"Confirm the permitted stay shown on the issued visa; do not rely on the older one-month / 30-day figure without checking"
+  handling:"The above tourist and business document lists are the latest Azam Aviation checklist supplied for this page; confirm the current requirements and visa route for the applicant with the Tajikistan Embassy / relevant authority before submission. The Embassy may request additional documents, biometric verification or a direct applicant interview. <a href='https://www.evisa.tj/' target='_blank' rel='noopener'>Official Tajikistan eVisa portal</a> · <a href='https://consular.tj/en/' target='_blank' rel='noopener'>Tajikistan MFA Consular Department</a>.",
+  validity:"Tourist visa: one month / 30 days as per the supplied update. Business visa: one or three months according to the selected category and visa issued.",
+  stay:"The permitted stay and entry conditions are governed by the visa issued by the Tajikistan authorities."
 },
 "Egypt": {
   category:"Tourist Sticker Visa",
@@ -272,14 +277,14 @@ const visaFees={
   "Indonesia": ["Indonesia Sticker Visa — PKR 25,000", "Indonesia Normal Visa — PKR 23,000", "Indonesia Done Base — PKR 24,000"],
   "Malaysia": ["Malaysia E-Visa Normal — PKR 12,000", "Malaysia E-Visa Done Base — PKR 18,000"],
   "Singapore": ["Singapore entry visa assistance (Karachi) — PKR 11,000", "Singapore entry visa assistance (VSC) — PKR 15,000"],
-  "Sri Lanka": ["No visa fee; service charges — PKR 2,000"],
+  "Sri Lanka": ["Sri Lanka 30-day Tourist ETA — Government ETA fee: FREE", "Azam Aviation ETA application service charge — PKR 2,000 only"],
   "Azerbaijan": ["Azerbaijan E-Visa — PKR 12,000", "Azerbaijan Urgent E-Visa — PKR 25,000"],
   "Kenya": ["Kenya eTA assistance — PKR 18,000"],
   "Cambodia": ["Cambodia tourist visa assistance — PKR 15,000"],
   "Kingdom of Bahrain": ["Bahrain E-Visa (14 days) — PKR 14,000", "Bahrain E-Visa (1 month) — PKR 20,000", "Bahrain E-Visa (90 days) — PKR 42,000"],
   "Uzbekistan": ["Uzbekistan Sticker Visa — PKR 35,000"],
   "Nepal": ["Nepal tourist visa assistance (14-day option) — PKR 19,000", "Nepal tourist visa assistance (30-day option) — PKR 21,000"],
-  "Tajikistan": ["Tajikistan Visa — PKR 40,000"],
+  "Tajikistan": ["Tourist Visa — one month — USD 140", "Business Visa — one month, single entry — USD 150", "Business Visa — one month, multiple entry — USD 180", "Business Visa — three months, single entry — USD 240", "Business Visa — three months, multiple entry — USD 280"],
   "Egypt": ["Egypt Sticker Visa — PKR 32,000"],
   "Morocco": ["Morocco E-Visa — PKR 34,000"],
   "Bangladesh": ["Bangladesh Sticker Visa — PKR 35,000"]
