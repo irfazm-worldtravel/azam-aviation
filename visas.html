@@ -107,10 +107,19 @@ const visaRequirements={
   validity:"3 months", stay:"30 days"
 },
 "Kenya": {
-  category:"Tourist E-Visa",
-  documents:["Passport first and second pages","CNIC (front and back)","Passport-size photograph with white background","Return air ticket","Confirmed hotel reservation","Itinerary of places to visit in Kenya."],
-  handling:"High-definition scans only; original documents are not required.",
-  validity:"3 months", stay:"30 days"
+  category:"Tourist Electronic Travel Authorisation (eTA) — not an eVisa",
+  documents:[
+    "Passport valid for at least 6 months after the planned arrival date, with at least one blank page",
+    "Selfie or passport-type photograph",
+    "Email address and phone/contact details",
+    "Arrival and departure travel itinerary",
+    "Accommodation booking confirmation",
+    "Payment method for the online application",
+    "Additional documents may be requested depending on the purpose of travel"
+  ],
+  handling:"Apply online through the official Government of Kenya eTA portal. Carry the approved eTA and supporting travel documents. An eTA permits travel to Kenya but does not guarantee admission; the final decision is made at the point of entry.",
+  validity:"Valid for travel within 90 days from the date of issuance",
+  stay:"Duration of stay is determined by the immigration officer at the point of entry"
 },
 "Malaysia": {
   category:"Visit E-Visa",
@@ -119,16 +128,32 @@ const visaRequirements={
   validity:"6 months", stay:"30 days"
 },
 "Singapore": {
-  category:"Tourist E-Visa",
-  documents:["Proper scan of passport first and second pages","Passport with at least 7 months' validity from the travel date","CNIC copy (front and back)","NTN copy","Stamped 6-month bank statement with minimum balance PKR 400,000","Visa request on letterhead; for employees, employment letter and last 3 months' salary slips","Passport-size photograph: white background, dark shirt, no glasses","Actual passenger phone number and email address."],
-  handling:"High-definition scans only; original documents are not required.",
-  validity:"2 months", stay:"30 days"
+  category:"Tourist / social visit entry visa (eVisa issued if approved)",
+  documents:[
+    "Official baseline: completed Form 14A, signed by the applicant when required",
+    "Official baseline: recent passport-size colour photograph",
+    "Official baseline: passport biodata page; passport should be valid for at least 6 months from the date of entry",
+    "Azam Aviation intake checklist: CNIC copy (front and back) and NTN copy",
+    "Azam Aviation intake checklist: stamped 6-month bank statement; the supplied checklist states a minimum balance of PKR 400,000",
+    "Azam Aviation intake checklist: visa request on letterhead; employees may be asked for an employment letter and last 3 months' salary slips",
+    "Actual passenger phone number and email address",
+    "A local contact in Singapore or submission through the relevant Singapore Overseas Mission / its authorised visa agent, as applicable"
+  ],
+  handling:"Pakistani passport holders require an entry visa. Applications are submitted through an eligible local contact in Singapore or the relevant Singapore Overseas Mission / its authorised visa agent. If approved, an eVisa can be retrieved online. The official processing fee is non-refundable.",
+  validity:"As stated on the issued visa; check the eVisa before travel",
+  stay:"The period of stay is determined by Singapore Immigration at entry and shown on the visit pass"
 },
 "Sri Lanka": {
-  category:"Tourist E-Visa",
-  documents:["Passport first and second pages."],
-  handling:"High-definition scans only; original documents are not required.",
-  validity:"Not stated", stay:"30 days"
+  category:"Tourist Electronic Travel Authorisation (ETA)",
+  documents:[
+    "Passport valid for the intended visit",
+    "Complete the official Sri Lanka ETA application and obtain approval before arrival",
+    "Valid return or onward ticket",
+    "Evidence of sufficient funds for the stay may be requested"
+  ],
+  handling:"An ETA must be obtained before arrival. Under the scheme effective 25 May 2026, Pakistani ordinary passport holders are eligible for a free tourist ETA. Keep the ETA approval available for airline check-in and arrival.",
+  validity:"30 days from the date of first arrival; double entry under the free-ETA scheme",
+  stay:"Up to 30 days; an extension requires an application and applicable fee"
 },
 "Cambodia": {
   category:"Tourist E-Visa",
@@ -149,10 +174,16 @@ const visaRequirements={
   validity:"1 month", stay:"30 days"
 },
 "Nepal": {
-  category:"Tourist E-Visa",
-  documents:["Original passport with at least 7 months' validity from the travel date","CNIC (front and back)","Passport-size photograph with white background."],
-  handling:"The PDF labels this as an E-Visa and also states “original documents required”; please confirm the submission method with the agency.",
-  validity:"6 months", stay:"30 days"
+  category:"Tourist Visa on Arrival / online pre-arrival form",
+  documents:[
+    "Original passport valid for the intended stay",
+    "Complete the Nepal online tourist visa form before arrival or use the airport kiosk",
+    "Carry the form submission receipt with barcode and passport",
+    "Pakistani citizens are eligible for a gratis tourist visa of up to 30 days on the first visit in a visa year under the SAARC facility"
+  ],
+  handling:"Pakistani SAARC nationals can obtain the eligible gratis visa on arrival. Complete the online form before arrival, then follow the airport immigration process. The free SAARC facility is limited to up to 30 days on the first visit in a given visa year.",
+  validity:"Issued from the date of entry; up to 30 days under the SAARC gratis facility",
+  stay:"Up to 30 days free on the first visit in a visa year; other stays and repeat visits are subject to the current Nepal immigration tariff and rules"
 },
 "Tajikistan": {
   category:"Tourist Sticker Visa",
@@ -198,7 +229,9 @@ const visaFees={
 };
 
 const processingTimes={
+  "Kenya": "Usually 3 working days. The Government of Kenya recommends applying at least 2 weeks before travel; some applications take longer.",
   "Malaysia": "2 to 7 working days after complete submission and payment, according to the official MYVISA portal; weekends, public holidays, incomplete applications, additional-document requests and interviews can extend processing.",
+  "Singapore": "Most applications are processed within 3 working days, excluding the day of submission; some take longer.",
   "Egypt": "6 to 7 weeks (as stated in the supplied Visa Requirements PDF)"
 };
 const grid=document.getElementById('countryGrid');
@@ -248,7 +281,7 @@ function renderCountries(filter=''){
   const feeHtml=fees.map(x=>`<li>${x}</li>`).join('');
   const docsHtml=visa.documents.map(x=>`<li>${x}</li>`).join('');
   const photoHtml=dest.photo?`<img class="country-photo" src="${dest.photo}" alt="${dest.alt}" loading="lazy">`:'';
-  return `<article class="country"><button class="country-toggle" type="button" aria-expanded="false" aria-controls="${safeId}"><div class="country-top"><img class="flag" src="https://flagcdn.com/w80/${flagImages[c[1]]}.png" alt="${c[1]} flag" loading="lazy"><div><div class="tag">Visit visa destination</div><h3>${c[1]}</h3></div><span class="country-hint">View details</span></div></button>${photoHtml}<div class="country-body" id="${safeId}"><h4>Visa category and eligibility</h4><p><strong>Visa category:</strong> ${visa.category}</p><p><strong>Eligibility:</strong> Pakistani passport holders should confirm current eligibility and any restrictions with the relevant embassy or official immigration portal before paying or booking. Approval is always at the discretion of the destination authority.</p>\${c[1]==='Malaysia'?`<div class="note" style="margin:16px 0"><strong>Malaysia Visa – Updated Guidance (1 December 2026)</strong><p><strong>Pakistani passport holders:</strong> Pakistan is listed by Malaysia's Immigration Department among nationalities that require an eVISA for a social visit, including tourism. Apply through the official MYVISA portal before travelling.</p><p><strong>Official processing guidance:</strong> 2–7 working days after complete submission and payment. Weekends, public holidays, incomplete applications, additional-document requests and interviews can extend the timeline. MYVISA advises applicants to apply at least 14 days before travel.</p><p><strong>Official entry-document guidance:</strong> carry a passport valid for at least 6 months, the approved eVISA, and (where applicable) a boarding pass/ticket, confirmed return ticket, proof of paid accommodation and supporting evidence of sufficient funds. Immigration officers may request additional documents, and an eVISA does not guarantee entry.</p><p><strong>Azam Aviation document checklist:</strong> our existing checklist requests at least 7 months' passport validity as a practical buffer, along with the passport scan, CNIC, six-month bank statement and photograph. Please retain this checklist when preparing your file; the official MYVISA minimum passport-validity guidance is 6 months.</p><p><strong>Flight ticket and travel protection:</strong> for files handled by Azam Aviation, please share your intended travel dates and a matching flight itinerary/ticket so we can review the application file. MYVISA lists a confirmed return ticket where applicable. Travel medical protection is optional under the official MYVISA terms; it is not presented here as a universal government-mandated requirement. If you do not yet have these items, contact us before submission so we can discuss the appropriate approach. Authorities may request further evidence.</p><p><strong>Visa category:</strong> tourist/social-visit eVISA is separate from work or study routes. Work and study applicants generally need the relevant prior approval (such as an eVAL/VDR) before the corresponding eVISA process.</p><p><a href="https://malaysiavisa.imi.gov.my/" target="_blank" rel="noopener">Official Malaysia MYVISA portal</a> · <a href="https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/" target="_blank" rel="noopener">Malaysia Immigration visa requirements</a></p><p><strong>Alternative submission:</strong> If you prefer to proceed without a flight ticket/itinerary or supporting items initially, please ask us first. If the Embassy or immigration authorities request further documents, we will inform you so they can be arranged and submitted.</p><small>This notice combines official Malaysian Immigration/MYVISA guidance with Azam Aviation's document-preparation process. Requirements, fees, processing times, eligibility and entry decisions can change; always recheck the official portal before applying.</small></div>:''}<h4>Required documents</h4><ul>${docsHtml}</ul><h4>Application and submission method</h4><p>${visa.handling}</p><p>Azam Aviation can review your documents and guide you on the appropriate submission channel. Original documents, biometrics, interviews or embassy appointments may be required depending on the visa category.</p><h4>Validity, permitted stay and processing time</h4><p><strong>Visa validity:</strong> ${visa.validity}</p><p><strong>Permitted stay:</strong> ${visa.stay}</p>${processingTimes[c[1]]?`<p><strong>Processing time noted in supplied information:</strong> ${processingTimes[c[1]]}</p>`:''}<h4>Visa fees and service charges</h4><ul>${feeHtml}</ul><p class="route-disclaimer">Fees shown are from the rate information previously supplied to Azam Aviation. Confirm current embassy fees, service charges, currency and payment method before proceeding. Fees and processing times can change without notice. Visa fees are non-refundable in any case.</p><h4>Flight routing from Lahore, Pakistan</h4><div class="route-panel"><div class="route-line">${dest.route}</div><p><strong>Main airport(s):</strong> ${dest.airport}</p><p class="route-note">Routing is a planning guide only. Flight availability, airline, transit visa requirements, terminal changes, baggage arrangements and schedules must be checked for the actual travel date. A route shown as direct is not a guarantee of daily service.</p></div><h4>Popular city-to-city connections</h4><div class="route-panel"><p>${dest.cities}</p><p class="route-note">Ground transport, rail and domestic flight operations should be reconfirmed locally before departure.</p></div><h4>Complete visa processing with Azam Aviation</h4><ol class="processing-steps">${processingSteps.map(x=>`<li>${x}</li>`).join('')}</ol><p><strong>Important:</strong> Providing documents or paying a service fee does not guarantee visa approval. Do not purchase non-refundable travel until you understand the applicable visa and ticket conditions.</p><a class="country-enquire" href="https://wa.me/923134984575?text=${encodeURIComponent('Hello Azam Aviation, I need visit visa assistance for '+c[1]+'. Please share the latest requirements, fees and processing time.') }" target="_blank" rel="noopener">Enquire about ${c[1]} Visa</a></div></article>`;
+  return `<article class="country"><button class="country-toggle" type="button" aria-expanded="false" aria-controls="${safeId}"><div class="country-top"><img class="flag" src="https://flagcdn.com/w80/${flagImages[c[1]]}.png" alt="${c[1]} flag" loading="lazy"><div><div class="tag">Visit visa destination</div><h3>${c[1]}</h3></div><span class="country-hint">View details</span></div></button>${photoHtml}<div class="country-body" id="${safeId}"><h4>Visa category and eligibility</h4><p><strong>Visa category:</strong> ${visa.category}</p><p><strong>Eligibility:</strong> Pakistani passport holders should confirm current eligibility and any restrictions with the relevant embassy or official immigration portal before paying or booking. Approval is always at the discretion of the destination authority.</p>${c[1]==='Malaysia'?`<div class="note" style="margin:16px 0"><strong>Malaysia Visa – Updated Guidance (1 December 2026)</strong><p><strong>Pakistani passport holders:</strong> Pakistan is listed by Malaysia's Immigration Department among nationalities that require an eVISA for a social visit, including tourism. Apply through the official MYVISA portal before travelling.</p><p><strong>Official processing guidance:</strong> 2–7 working days after complete submission and payment. Weekends, public holidays, incomplete applications, additional-document requests and interviews can extend the timeline. MYVISA advises applicants to apply at least 14 days before travel.</p><p><strong>Official entry-document guidance:</strong> carry a passport valid for at least 6 months, the approved eVISA, and (where applicable) a boarding pass/ticket, confirmed return ticket, proof of paid accommodation and supporting evidence of sufficient funds. Immigration officers may request additional documents, and an eVISA does not guarantee entry.</p><p><strong>Azam Aviation document checklist:</strong> our existing checklist requests at least 7 months' passport validity as a practical buffer, along with the passport scan, CNIC, six-month bank statement and photograph. Please retain this checklist when preparing your file; the official MYVISA minimum passport-validity guidance is 6 months.</p><p><strong>Flight ticket and travel protection:</strong> for files handled by Azam Aviation, please share your intended travel dates and a matching flight itinerary/ticket so we can review the application file. MYVISA lists a confirmed return ticket where applicable. Travel medical protection is optional under the official MYVISA terms; it is not presented here as a universal government-mandated requirement. If you do not yet have these items, contact us before submission so we can discuss the appropriate approach. Authorities may request further evidence.</p><p><strong>Visa category:</strong> tourist/social-visit eVISA is separate from work or study routes. Work and study applicants generally need the relevant prior approval (such as an eVAL/VDR) before the corresponding eVISA process.</p><p><a href="https://malaysiavisa.imi.gov.my/" target="_blank" rel="noopener">Official Malaysia MYVISA portal</a> · <a href="https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/" target="_blank" rel="noopener">Malaysia Immigration visa requirements</a></p><p><strong>Alternative submission:</strong> If you prefer to proceed without a flight ticket/itinerary or supporting items initially, please ask us first. If the Embassy or immigration authorities request further documents, we will inform you so they can be arranged and submitted.</p><small>This notice combines official Malaysian Immigration/MYVISA guidance with Azam Aviation's document-preparation process. Requirements, fees, processing times, eligibility and entry decisions can change; always recheck the official portal before applying.</small></div>:''}<h4>Required documents</h4><ul>${docsHtml}</ul><h4>Application and submission method</h4><p>${visa.handling}</p><p>Azam Aviation can review your documents and guide you on the appropriate submission channel. Original documents, biometrics, interviews or embassy appointments may be required depending on the visa category.</p><h4>Validity, permitted stay and processing time</h4><p><strong>Visa validity:</strong> ${visa.validity}</p><p><strong>Permitted stay:</strong> ${visa.stay}</p>${processingTimes[c[1]]?`<p><strong>Processing time noted in supplied information:</strong> ${processingTimes[c[1]]}</p>`:''}<h4>Visa fees and service charges</h4><ul>${feeHtml}</ul><p class="route-disclaimer">Amounts shown are Azam Aviation rates previously supplied for this page and may include service charges; they are not represented as government or embassy fees unless explicitly stated. Confirm the current official visa/ETA fee, Azam Aviation service charge, currency and payment method before proceeding. Visa categories, eligibility, document requirements, validity, permitted stay and processing times can change without notice. A visa or ETA application does not guarantee entry. Visa fees are non-refundable in any case.</p><h4>Flight routing from Lahore, Pakistan</h4><div class="route-panel"><div class="route-line">${dest.route}</div><p><strong>Main airport(s):</strong> ${dest.airport}</p><p class="route-note">Routing is a planning guide only. Flight availability, airline, transit visa requirements, terminal changes, baggage arrangements and schedules must be checked for the actual travel date. A route shown as direct is not a guarantee of daily service.</p></div><h4>Popular city-to-city connections</h4><div class="route-panel"><p>${dest.cities}</p><p class="route-note">Ground transport, rail and domestic flight operations should be reconfirmed locally before departure.</p></div><h4>Complete visa processing with Azam Aviation</h4><ol class="processing-steps">${processingSteps.map(x=>`<li>${x}</li>`).join('')}</ol><p><strong>Important:</strong> Providing documents or paying a service fee does not guarantee visa approval. Do not purchase non-refundable travel until you understand the applicable visa and ticket conditions.</p><a class="country-enquire" href="https://wa.me/923134984575?text=${encodeURIComponent('Hello Azam Aviation, I need visit visa assistance for '+c[1]+'. Please share the latest requirements, fees and processing time.') }" target="_blank" rel="noopener">Enquire about ${c[1]} Visa</a></div></article>`;
  }).join('') || '<p>No countries match your search.</p>';
  grid.querySelectorAll('.country-toggle').forEach(btn=>btn.addEventListener('click',()=>{
   const card=btn.closest('.country');const open=card.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));
