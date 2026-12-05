@@ -158,16 +158,31 @@ const visaRequirements={
   stay:"Up to 30 days; an extension requires an application and applicable fee"
 },
 "Cambodia": {
-  category:"Tourist E-Visa",
-  documents:["Passport first and second pages; passport must be valid for at least 7 months","CNIC (front and back)","Passport-size photograph with white background","3-month bank statement with closing balance PKR 300,000–400,000."],
-  handling:"High-definition scans only; original documents are not required.",
-  validity:"3 months", stay:"30 days"
+  category:"Tourist Visa — Pakistani nationals should confirm advance embassy processing",
+  documents:[
+    "Passport valid for at least 6 months beyond the planned departure date, with at least one blank page",
+    "CNIC (front and back)",
+    "Recent passport-size photograph with white background",
+    "Three-month bank statement and financial evidence; the PKR 300,000–400,000 balance is from Azam Aviation's supplied intake checklist, not a published government minimum",
+    "Return/onward ticket, accommodation and itinerary as requested by the Cambodian mission",
+    "Any additional documents required by the Royal Embassy or Consulate"
+  ],
+  handling:"Cambodia's tourism guidance lists Pakistan among nationalities required to obtain a visa in advance through a Cambodian embassy or consulate. Do not assume that the tourist eVisa route is available to a Pakistani ordinary passport holder; confirm the current procedure with the responsible Cambodian mission before taking payment or submitting an application. <a href='https://www.tourismcambodia.com/tripplanner/essential-information/visa-passport.htm' target='_blank' rel='noopener'>Cambodia tourism visa guidance</a> · <a href='https://www.evisa.gov.kh/' target='_blank' rel='noopener'>Official Cambodia eVisa portal (check eligibility)</a>.",
+  validity:"As stated on the visa issued by the Cambodian mission",
+  stay:"As stated on the visa issued by the Cambodian mission"
 },
 "Kingdom of Bahrain": {
-  category:"Tourist E-Visa",
-  documents:["Copy of applicant's passport","Copy of valid confirmed return air ticket","Copy of hotel booking in Bahrain; alternatively, if staying with a relative/friend, a copy of their ID reader's printout","Bank statement in the visitor's name covering the last 3 months, with ending balance equivalent to at least USD 1,000."],
-  handling:"High-definition scans only; original documents are not required.",
-  validity:"Options shown: 3 months, 3 months, or 1 year", stay:"Options shown: 14 days, 30 days, or 90 days"
+  category:"Tourist E-Visa — visa type and eligibility depend on the applicant",
+  documents:[
+    "Passport copy; for the official two-week single-entry eVisa, passport must be valid for more than 6 months",
+    "Return air ticket",
+    "Hotel reservation or proof of residential address in Bahrain",
+    "Three-month bank statement showing regular income of at least USD 1,000 for the official two-week single-entry category",
+    "Additional documents may be required depending on nationality, sponsor and selected visa category"
+  ],
+  handling:"Bahrain's NPRA publishes different visit visa categories and requirements. For the two-week single-entry eVisa, the official checklist includes a passport valid for more than 6 months, return ticket, accommodation proof and a 3-month bank statement showing regular income of at least USD 1,000. Other visa durations have their own conditions. Check Pakistani-passport eligibility and the exact category on the official portal before applying. <a href='https://www.npra.gov.bh/en/services/visas-residence-permit/visa-services/type/visit-visa-two-weeks-single-entry/' target='_blank' rel='noopener'>Official Bahrain two-week visit eVisa requirements</a> · <a href='https://www.npra.gov.bh/en/services/visas-residence-permit/visa-services/e-visa/' target='_blank' rel='noopener'>Bahrain NPRA eVisa services</a>.",
+  validity:"Depends on the selected visa; the official two-week single-entry visa must be used within 3 months of issuance",
+  stay:"Options previously supplied to Azam Aviation: 14 days, 30 days or 90 days. Confirm the selected category and granted stay on the official eVisa"
 },
 "Uzbekistan": {
   category:"Tourist Sticker Visa / embassy route (confirm the current route for Pakistani applicants)",
@@ -240,10 +255,16 @@ const visaRequirements={
   stay:"Single entry; stay must not exceed 30 days"
 },
 "Bangladesh": {
-  category:"Tourist Sticker Visa",
-  documents:["Passport with at least 7 months' validity from the travel date","CNIC (front and back)","Passport-size photograph with white background","Police character certificate","FRC."],
-  handling:"Original documents required.",
-  validity:"Depends on stay (as stated in the PDF)", stay:"The PDF also mentions “2 or 3 Month”; confirm the applicable stay/validity with the agency."
+  category:"Tourist Sticker Visa / Machine Readable Visa (MRV)",
+  documents:[
+    "Original passport with at least 6 months' validity",
+    "Completed online Bangladesh visa application form; print the submitted form and application number",
+    "Passport biodata-page copy and recent passport-size photograph",
+    "Bangladeshi accommodation address and return ticket",
+    "Police character certificate and Family Registration Certificate (FRC) are included in Azam Aviation's supplied intake checklist; confirm whether the mission requires them for this applicant",
+    "Additional supporting documents may be requested by the Bangladesh mission"
+  ],
+  handling:"Apply through the Bangladesh online MRV form and submit the printed application with the original passport and supporting documents to the responsible Bangladesh mission. The visa category, number of entries and permitted stay are decided by the mission after reviewing the application. Pakistani ordinary passport holders should obtain the appropriate visa before departure and should not assume visa-on-arrival eligibility. <a href='https://www.visa.gov.bd/' target='_blank' rel='noopener'>Official Bangladesh visa application portal</a> · <a href='https://www.bdhckl.gov.bd/visa/' target='_blank' rel='noopener'>Bangladesh mission visa application guidance</a>."
 }
 };
 const visaFees={
@@ -266,6 +287,7 @@ const visaFees={
 
 const processingTimes={
   "Azerbaijan": "Standard eVisa: 3 working days. Urgent eVisa: 3 hours, according to the official ASAN Visa portal.",
+  "Bahrain": "The official NPRA lists 1 working day for issuance of the two-week single-entry visit eVisa; other categories may differ.",
   "Indonesia": "The Indonesian mission's published C1 guidance states approximately 5 working days after complete documents are received and accepted; actual processing may vary by mission.",
   "Kenya": "Usually 3 working days. The Government of Kenya recommends applying at least 2 weeks before travel; some applications take longer.",
   "Malaysia": "2 to 7 working days after complete submission and payment, according to the official MYVISA portal; weekends, public holidays, incomplete applications, additional-document requests and interviews can extend processing.",
