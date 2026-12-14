@@ -38,7 +38,7 @@ footer{background:#0a1d30;color:#b8c7d3;text-align:center;padding:20px;font-size
 .testimonial-invite{background:#eaf1f6;border-radius:14px;padding:24px;margin:28px 0}.service-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.service-links a{display:inline-block;background:var(--navy);color:white;padding:11px 17px;border-radius:8px;font-weight:700}.service-links a:hover{background:var(--blue)}
 @media(max-width:700px){.nav{align-items:flex-start;padding:12px 0;flex-direction:column}nav{gap:12px}.whatsapp-float{right:12px;bottom:12px;padding:11px 14px}}
 
-.country-grid{align-items:start}.country{transition:transform .18s ease,box-shadow .18s ease}.country:hover{transform:translateY(-3px);box-shadow:0 14px 32px #102b4618}
+.country-grid{align-items:start}.country{scroll-margin-top:96px;transition:transform .18s ease,box-shadow .18s ease}.country:hover{transform:translateY(-3px);box-shadow:0 14px 32px #102b4618}
 .country-toggle{width:100%;border:0;text-align:left;cursor:pointer;background:#fff;padding:0;color:inherit;display:block}
 .country-toggle:focus-visible{outline:3px solid #c99b42;outline-offset:3px}.country-top{padding:18px 20px 16px}.country-top .flag{width:54px;height:38px;object-fit:cover;border-radius:5px;box-shadow:0 1px 5px #0002}.country-top h3{font-size:20px}.country-hint{margin-left:auto;color:var(--blue);font-size:12px;font-weight:700;white-space:nowrap}
 .country-photo{display:block;width:100%;height:168px;object-fit:cover;background:#e6edf2}.country-body{display:none;padding:20px 22px 24px}.country.open .country-body{display:block}.country.open .country-hint:after{content:' −'}.country-hint:after{content:' +'}
@@ -184,7 +184,7 @@ const visaRequirements={
     "Evidence of sufficient funds for the stay may be requested",
     "Keep the ETA approval available for airline check-in and arrival; a free ETA, where applicable, still requires an approved ETA"
   ],
-  handling:"All visitors must obtain an ETA before arrival unless specifically exempt. The Sri Lanka Immigration Department's live ETA website currently lists Pakistani passport holders among the 40 nationalities eligible for a 30-day tourist ETA without an ETA fee. Important date qualification: the Government Gazette published for this scheme stated an implementation period ending 24 November 2026, while the official ETA website continues to display the free-ETA notice. Because these official sources are not fully aligned, check the fee and eligibility displayed in the live official portal at the time of each application and do not promise a government-fee exemption until confirmed there. Azam Aviation's PKR 2,000 is its own application service charge, separate from any government ETA fee. <a href='https://eta.gov.lk/slvisa/' target='_blank' rel='noopener'>Official Sri Lanka ETA portal</a> · <a href='https://www.immigration.gov.lk/pages_e.php?id=60' target='_blank' rel='noopener'>Sri Lanka Immigration Department notices</a>.",
+  handling:"All visitors must obtain an ETA before arrival unless specifically exempt. The Sri Lanka Department of Immigration & Emigration's live official ETA portal currently lists Pakistani passport holders among the 40 nationalities eligible for a 30-day tourist ETA free of charge, effective 25 May 2026. The portal describes a 30-day tourist ETA with double entry; the approved ETA controls the actual validity and entry conditions. Applicants must still obtain ETA approval before travelling. Azam Aviation's PKR 2,000 is its own application service charge and remains separate from the government ETA fee. Recheck the live official portal at the time of each application in case the scheme changes. <a href='https://eta.gov.lk/slvisa/' target='_blank' rel='noopener'>Official Sri Lanka ETA portal and current fee notice</a> · <a href='https://www.immigration.gov.lk/pages_e.php?id=60' target='_blank' rel='noopener'>Sri Lanka Immigration Department notices</a>.",
   validity:"The free tourist ETA notice describes 30 days from first arrival with double entry; confirm the validity and entry conditions on the approved ETA",
   stay:"Up to 30 days where the 30-day tourist ETA is granted; an extension requires an application and applicable fee"
 },
@@ -317,18 +317,7 @@ const visaRequirements={
   validity:"Tourist (T): up to 3 months with multiple entry under Visa Policy 2026. Business (B): up to 1 year with multiple entry. Actual validity and entries are as granted by the Bangladesh mission.",
   stay:"Tourist (T): as stated on the visa; policy permits up to 3 months' visa duration. Business (B): up to 90 days per entry under the 2026 policy. Employment is not permitted on either visitor category."
 },
-"Bangladesh": {
-  category:"Tourist Sticker Visa / Machine Readable Visa (MRV)",
-  documents:[
-    "Original passport with at least 6 months' validity",
-    "Completed online Bangladesh visa application form; print the submitted form and application number",
-    "Passport biodata-page copy and recent passport-size photograph",
-    "Bangladeshi accommodation address and return ticket",
-    "Police character certificate and Family Registration Certificate (FRC) are included in Azam Aviation's supplied intake checklist; confirm whether the mission requires them for this applicant",
-    "Additional supporting documents may be requested by the Bangladesh mission"
-  ],
-  handling:"Apply through the Bangladesh online MRV form and submit the printed application with the original passport and supporting documents to the responsible Bangladesh mission. The visa category, number of entries and permitted stay are decided by the mission after reviewing the application. Pakistani ordinary passport holders should obtain the appropriate visa before departure and should not assume visa-on-arrival eligibility. <a href='https://www.visa.gov.bd/' target='_blank' rel='noopener'>Official Bangladesh visa application portal</a> · <a href='https://www.bdhckl.gov.bd/visa/' target='_blank' rel='noopener'>Bangladesh mission visa application guidance</a>."
-}
+
 };
 const visaFees={
   "Thailand": ["Thailand E-Visa — PKR 15,000"],
@@ -354,15 +343,15 @@ const processingTimes={
   "Indonesia": "The Indonesian mission's published C1 guidance states approximately 5 working days after complete documents are received and accepted; actual processing may vary by mission.",
   "Kenya": "The official eTA portal states that processing usually takes 3 working days, but recommends applying at least 2 weeks before travel. Some applications take longer; do not rely on urgent processing for a fixed departure date.",
   "Malaysia": "2 to 7 working days after complete submission and payment, according to the official MYVISA portal; weekends, public holidays, incomplete applications, additional-document requests and interviews can extend processing.",
-  "Morocco": "Official terms state 72 working hours for standard processing and 24 working hours for express processing; incomplete or inaccurate applications may take longer.",
+
   "Bangladesh": "No single overall processing-time guarantee for Pakistani applicants was confirmed in the published Bangladesh Visa Policy 2026. Where a security report is formally requested, the policy says the concerned agency is to provide it within 21 working days of receiving the request; this is not the total visa-processing promise. Confirm the current timeline with the High Commission/Deputy High Commission before booking travel.",
   "Singapore": "Most applications are processed within 3 working days, excluding the day of submission; some take longer.",
   "Thailand": "The Royal Thai Embassy's Pakistan FAQ estimates approximately 14 working days after the visa fee has been received and acknowledged.",
-  "Egypt": "Processing time for ordinary Pakistani passport holders is subject to the Embassy's review and any security clearance by the Egyptian authorities. No reliable current official processing-time guarantee was confirmed for this page; applicants should contact the Embassy directly and apply well ahead of travel.",
+
   "Morocco": "For an eligible eVisa, the official terms document states 72 working hours for standard processing and 24 working hours for express processing (working days in Morocco); incomplete or inaccurate applications may take longer, and the live portal's current estimate should be checked. For consular sticker visas, the Embassy of Morocco in Islamabad determines processing time; confirm directly before travel.",
   "Tajikistan": "For a standard/sticker visa, Tajikistan's published rules set a normal consideration period of up to 20 working days after all required documents are submitted; in cases needing further examination, the period may be extended by up to 10 additional working days. eVisa processing is separate; check the live portal and apply well before travel.",
   "Uzbekistan": "The Uzbekistan Embassy in Pakistan states tourist visa applications for countries other than its listed exemptions may take up to 10 working days, except where visa support has already been arranged and transmitted. The MFA states that properly submitted invitation-support requests are considered within 4 working days. Allow extra time for invitation processing, interviews, collection and any additional checks.",
-  "Egypt": "6 to 7 weeks (as stated in the supplied Visa Requirements PDF)"
+  "Egypt": "Azam Aviation's supplied visa guide gives a 6–7 week planning estimate for cases requiring prior security clearance. Egyptian consular guidance says some nationalities require prior approval and applications should be submitted at least 1.5 months before travel. This is not a guaranteed Embassy processing time; confirm the case-specific timeline with the Egyptian Embassy before booking."
 };
 const grid=document.getElementById('countryGrid');
 // Use flag images rather than flag emoji, which some Windows browsers display as country-code letters.
